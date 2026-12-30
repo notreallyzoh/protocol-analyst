@@ -4,7 +4,18 @@ Ask questions about clinical trial protocols and get answers backed by exact quo
 
 In this field a believable wrong answer is worse than a crash. So every claim must carry a quote that really exists in the document, numbers come from tested code instead of the language model, and the system refuses when it can't back an answer.
 
-![The answer "112 subjects are planned for Part B" on the left, with the exact sentence highlighted in the protocol on the right](docs/screenshot.png)
+![The answer "112 subjects are planned for Part B" on the left, with the exact sentence highlighted on the real PDF page on the right](docs/screenshot.png)
+
+## What you can do
+
+- **Ask** a question and see each claim beside the actual PDF page, with the quote highlighted. If it refuses, you can see which passages it searched.
+- **Compare** up to six questions across every protocol in one table, open the source behind any cell, and export to CSV.
+- **Add protocols** by dropping in a PDF. A 69-page file was searchable in about 13 seconds. Files stay on the machine.
+- **Calculate** sample sizes from a form, with two-stage designs shown as the decisions a trial team would make.
+- **Review** findings before they join the record, with a reason for each rejection and an export of approved findings.
+- **Audit** every question, decision and document change, and export the full log.
+
+![A table with four protocols as rows and three questions as columns, each cell showing an answer and its page number](docs/compare.png)
 
 ## How it works
 
@@ -14,7 +25,7 @@ In this field a believable wrong answer is worse than a crash. So every claim mu
 4. **Check.** Code confirms the quote is in the passage and contains the claim's numbers. A second model call compares what the quote is about with what the claim says.
 5. **Answer or refuse.** Failed claims are removed and listed. If none survive, it refuses.
 
-Findings need a named person's approval. Questions, answers and decisions go into a hash-chained log, so later edits are detectable.
+Findings need a named person's approval. Questions, answers, uploads and decisions go into a hash-chained log, so later edits are detectable.
 
 The calculator covers Simon two-stage designs and single-arm survival trials. It rejects any input the user didn't type.
 
@@ -71,7 +82,9 @@ These use the corrected answer key. With the original key, searching all ten pro
 
 - The support check still misses wrong claims. On the unseen set it accepted a sentence about how a hazard ratio *would be* calculated as an answer about the final result. A person should read the highlighted quote.
 - 50 questions is a small test. One question moves a score by several points.
-- Only ten oncology protocols, in English. Complex tables are read as plain text and can lose their structure.
+- The comparison table uses the same checks but hasn't been scored separately. In one run of 30 cells, 25 were answered and 5 refused, and at least one answer (ECOG for NCT02155647, visible above) gives a definition instead of the limit.
+- Scanned PDFs are refused, because there is no text recognition.
+- Tested only on ten oncology protocols, in English. Complex tables are read as plain text and can lose their structure.
 - No user accounts: reviewer names are typed, not verified. Add authentication before any real use.
 - The audit log detects edits to existing entries, but not removal of the newest ones or a full rewrite by someone with database access.
 - Not for clinical decisions.
@@ -104,6 +117,6 @@ This should fail. The same test failed from the model, API and database containe
 
 ## Sources and licences
 
-Protocols are public documents from ClinicalTrials.gov, downloaded by `fetch.py` and not included here. Models: Qwen3-4B-AWQ and ms-marco-MiniLM-L6-v2 (Apache 2.0), bge-small-en-v1.5 (MIT). PyMuPDF is AGPL-licensed, which matters if you build a closed-source product on this.
+Protocols are public documents from ClinicalTrials.gov, downloaded by `fetch.py` and not included here. Models: Qwen3-4B-AWQ and ms-marco-MiniLM-L6-v2 (Apache 2.0), bge-small-en-v1.5 (MIT). The interface bundles the Atkinson Hyperlegible Next font (OFL 1.1) and Lucide icons (ISC), so it loads nothing from the internet. PyMuPDF is AGPL-licensed, which matters if you build a closed-source product on this.
 
 Built with AI coding assistance (Claude Code).

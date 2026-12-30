@@ -3,9 +3,11 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+from threading import Lock
 
 HEADING = re.compile(r"^(\d{1,2}(?:\.\d{1,2}){0,4})\.?\s+([A-Z][^\n]{2,110})$")
 NUMBER_ONLY = re.compile(r"^\d{1,2}(?:\.\d{1,2}){0,4}\.?$")
+PDF_LOCK = Lock()  # PyMuPDF is not thread-safe
 PARSER_VERSION = 2  # bump to re-ingest unchanged PDFs after a parsing change
 # Word's Symbol-font characters arrive as private-use code points.
 SYMBOLS = {0xF0B7: "•", 0xF0A7: "•", 0xF0B3: "≥", 0xF0A3: "≤", 0xF0B1: "±", 0xF0B4: "×", 0xF06D: "μ", 0xF062: "β", 0xF0B0: "°", 0xF02D: "-", 0xF02A: "*", 0xF020: " "}
@@ -36,7 +38,7 @@ def read_lines(path: Path) -> list[Line]:
     import pymupdf
 
     pages: list[list[Line]] = []
-    with pymupdf.open(path) as doc:
+    with PDF_LOCK, pymupdf.open(path) as doc:
         for number, page in enumerate(doc, 1):
             rows: list[Line] = []
             for block in page.get_text("dict", sort=True)["blocks"]:

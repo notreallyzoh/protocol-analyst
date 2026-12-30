@@ -25,6 +25,13 @@ CREATE TABLE IF NOT EXISTS proposals (
     id serial PRIMARY KEY, doc_id text NOT NULL, summary text NOT NULL, payload jsonb NOT NULL,
     status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected')),
     decided_by text, decided_at timestamptz, created_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS uploaded boolean NOT NULL DEFAULT false;
+ALTER TABLE proposals ADD COLUMN IF NOT EXISTS note text;
+CREATE TABLE IF NOT EXISTS questions (
+    id serial PRIMARY KEY, question text NOT NULL, doc_id text, reply jsonb NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS in_table boolean NOT NULL DEFAULT false;
+CREATE INDEX IF NOT EXISTS questions_lookup ON questions(doc_id, question, id DESC);
 CREATE TABLE IF NOT EXISTS audit_log (
     id bigserial PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(),
     event text NOT NULL, detail text NOT NULL, prev_hash text NOT NULL, hash text NOT NULL);
