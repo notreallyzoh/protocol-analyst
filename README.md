@@ -9,13 +9,36 @@ In this field a believable wrong answer is worse than a crash. So every claim mu
 ## What you can do
 
 - **Ask** a question and see each claim beside the actual PDF page, with the quote highlighted. If it refuses, you can see which passages it searched.
+- **Brief** a protocol with one click: eight standard questions (design, goal, endpoint, patients, eligibility, treatment, stopping, follow-up), each line cited, ready to print. A line with no supported answer stays empty.
+- **See what changed** between two versions of a protocol, word by word, with changed numbers flagged. This is a plain text comparison, so no model can invent a change.
+- **Search** for exact words across every protocol with Ctrl+K. It works even while the model is loading.
 - **Compare** up to six questions across every protocol in one table, open the source behind any cell, and export to CSV.
 - **Add protocols** by dropping in a PDF. A 69-page file was searchable in about 13 seconds. Files stay on the machine.
 - **Calculate** sample sizes from a form, with two-stage designs shown as the decisions a trial team would make.
 - **Review** findings before they join the record, with a reason for each rejection and an export of approved findings.
 - **Audit** every question, decision and document change, and export the full log.
 
+### A brief for each protocol
+
+![A brief with cited answers on the left and the highlighted source page on the right](docs/brief.png)
+
+### What changed between two versions
+
+The newer version here is a test copy, edited for this example.
+
+![Two versions side by side, with 50 patients struck through and 64 patients added](docs/changes.png)
+
+### Search every protocol
+
+![Search results for "durable response", with the matching words highlighted and page numbers on the right](docs/search.png)
+
+### Compare protocols
+
 ![A table with four protocols as rows and three questions as columns, each cell showing an answer and its page number](docs/compare.png)
+
+### Home
+
+![The question box, example questions, recent questions with their answers, and the list of protocols](docs/home.png)
 
 ## How it works
 
@@ -26,6 +49,8 @@ In this field a believable wrong answer is worse than a crash. So every claim mu
 5. **Answer or refuse.** Failed claims are removed and listed. If none survive, it refuses.
 
 Findings need a named person's approval. Questions, answers, uploads and decisions go into a hash-chained log, so later edits are detectable.
+
+Version comparison doesn't use the model. It splits both PDFs into sections and sentences, matches sections by heading or by shared text, and ignores line breaks and renumbering. Files that share under a quarter of their sentences are reported as different protocols instead of compared.
 
 The calculator covers Simon two-stage designs and single-arm survival trials. It rejects any input the user didn't type.
 
@@ -83,6 +108,8 @@ These use the corrected answer key. With the original key, searching all ten pro
 - The support check still misses wrong claims. On the unseen set it accepted a sentence about how a hazard ratio *would be* calculated as an answer about the final result. A person should read the highlighted quote.
 - 50 questions is a small test. One question moves a score by several points.
 - The comparison table uses the same checks but hasn't been scored separately. In one run of 30 cells, 25 were answered and 5 refused, and at least one answer (ECOG for NCT02155647, visible above) gives a definition instead of the limit.
+- The brief uses the same checks and hasn't been scored either. In trial runs a line was sometimes empty although the protocol has the answer, or gave a definition instead of the limit.
+- Version comparison was tested on an edited copy of one protocol, where it found all five edits, not on two real published versions. Edits to layout or tables can show up as extra changes, and figures aren't compared.
 - Scanned PDFs are refused, because there is no text recognition.
 - Tested only on ten oncology protocols, in English. Complex tables are read as plain text and can lose their structure.
 - No user accounts: reviewer names are typed, not verified. Add authentication before any real use.
@@ -119,4 +146,4 @@ This should fail. The same test failed from the model, API and database containe
 
 Protocols are public documents from ClinicalTrials.gov, downloaded by `fetch.py` and not included here. Models: Qwen3-4B-AWQ and ms-marco-MiniLM-L6-v2 (Apache 2.0), bge-small-en-v1.5 (MIT). The interface bundles the Atkinson Hyperlegible Next font (OFL 1.1) and Lucide icons (ISC), so it loads nothing from the internet. PyMuPDF is AGPL-licensed, which matters if you build a closed-source product on this.
 
-Built with AI coding assistance (Claude Code).
+The interface was designed in Claude Design. Built with AI coding assistance (Claude Code).

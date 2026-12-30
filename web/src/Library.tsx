@@ -1,9 +1,12 @@
 import { FormEvent, useEffect, useState } from "react";
-import { ArrowLeft, MessageSquareText, Trash2, Upload } from "lucide-react";
-import { Doc, call } from "./api";
+import { MessageSquareText, Trash2, Upload } from "lucide-react";
+import { Ask } from "./Ask";
+import { Brief } from "./Brief";
+import { Changes } from "./Changes";
+import { Doc, Located, call } from "./api";
 import { Dialog, Head, Notice, PageView, go, plural } from "./ui";
 
-function AddProtocol({ onClose, onAdded }: { onClose: () => void; onAdded: () => void }) {
+export function AddProtocol({ onClose, onAdded }: { onClose: () => void; onAdded: () => void }) {
   const [file, setFile] = useState<File | null>(null);
   const [title, setTitle] = useState("");
   const [error, setError] = useState("");
@@ -38,28 +41,50 @@ export function Library({ docs, refresh }: { docs: Doc[]; refresh: () => void })
       {d.state === "ready" ? <a href={`#/protocols/${d.id}`}><strong>{d.title}</strong><small>{d.id} · {plural(d.pages, "page")}{d.uploaded && " · Added by you"}</small></a>
         : <div><strong>{d.title}</strong>{d.state === "reading" ? <small className="reading">Reading {plural(d.pages, "page")}. This can take a minute.</small> : <small className="bad">{d.error}</small>}</div>}
       {d.state === "failed" && <button onClick={() => dismiss(d.id)}>Dismiss</button>}
-      {d.state === "ready" && <button onClick={() => go(`/ask?doc=${d.id}`)}><MessageSquareText /> Ask</button>}</li>)}</ul>}
+      {d.state === "ready" && <button onClick={() => go(`/protocols/${d.id}`)}><MessageSquareText /> Ask</button>}</li>)}</ul>}
     {adding && <AddProtocol onClose={() => setAdding(false)} onAdded={refresh} />}
   </div>;
 }
 
-export function Protocol({ doc, refresh }: { doc: Doc; refresh: () => void }) {
-  const [sections, setSections] = useState<{ title: string; page: number }[]>([]);
-  const [filter, setFilter] = useState("");
-  const [page, setPage] = useState(1);
+const TABS = [["ask", "Ask"], ["brief", "Brief"], ["changes", "What changed"], ["read", "Read"]] as const;
+
+/** Everything about one protocol: ask, brief, compare versions, read. */
+export function Protocol({ doc, docs, tab, id, query, ready, refresh }: { doc: Doc; docs: Doc[]; tab: string; id?: string; query: URLSearchParams; ready: boolean; refresh: () => void }) {
   const [removing, setRemoving] = useState(false);
   const [error, setError] = useState("");
-  useEffect(() => { setPage(1); call<typeof sections>(`/documents/${doc.id}/sections`).then(setSections).catch((e) => setError(e.message)); }, [doc.id]);
   const remove = () => call(`/documents/${doc.id}`, undefined, "DELETE").then(() => { refresh(); go("/protocols"); }).catch((e) => { setError(e.message); setRemoving(false); });
-  const shown = sections.filter((s) => s.title.toLowerCase().includes(filter.toLowerCase()));
-  return <div className="page full reader">
-    <a className="back" href="#/protocols"><ArrowLeft /> Protocols</a>
-    <Head title={doc.title} actions={<>{doc.uploaded && <button onClick={() => setRemoving(true)}><Trash2 /> Remove</button>}<button className="primary" onClick={() => go(`/ask?doc=${doc.id}`)}><MessageSquareText /> Ask about this</button></>}>{doc.id} · {plural(doc.pages, "page")}</Head>
-    {error && <Notice>{error}</Notice>}
-    <div className="columns"><nav aria-label="Sections"><label htmlFor="sec" className="hidden">Find a section</label><input id="sec" type="search" placeholder="Find a section" value={filter} onChange={(e) => setFilter(e.target.value)} />
-      <ul>{shown.map((s) => <li key={s.title}><button onClick={() => setPage(s.page)}><span>{s.title}</span><small>{s.page}</small></button></li>)}</ul></nav>
-      <PageView docId={doc.id} pages={doc.pages} page={page} boxes={NONE} onPage={setPage} /></div>
+  return <>
+    <div className="workspace"><div>
+      <Head title={doc.title} actions={doc.uploaded && <button onClick={() => setRemoving(true)}><Trash2 /> Remove</button>}>{doc.id} · {plural(doc.pages, "page")}{doc.uploaded && " · Added by you"}</Head>
+      <nav aria-label="Protocol">{TABS.map(([key, label]) => <a key={key} href={`#/protocols/${doc.id}${key === "ask" ? "" : `/${key}`}`} aria-current={tab === key ? "page" : undefined}>{label}</a>)}</nav></div></div>
+    <div className="page">
+      {error && <Notice>{error}</Notice>}
+      {tab === "brief" ? <Brief key={doc.id} doc={doc} docs={docs} ready={ready} />
+        : tab === "changes" ? <Changes key={doc.id} doc={doc} docs={docs} refresh={refresh} />
+        : tab === "read" ? <Read key={doc.id} doc={doc} query={query} />
+        : <Ask key={doc.id} docs={docs} only={doc} id={id} onAsked={refresh} />}
+    </div>
     {removing && <Dialog title="Remove this protocol?" onClose={() => setRemoving(false)}><div className="stack"><p>This deletes the PDF and its saved questions from this machine. Findings already sent for review and the audit log are kept.</p><button className="danger" onClick={remove}>Remove protocol</button></div></Dialog>}
-  </div>;
+  </>;
+}
+
+function Read({ doc, query }: { doc: Doc; query: URLSearchParams }) {
+  const first = Math.min(doc.pages, Math.max(1, Number(query.get("page")) || 1)), last = Number(query.get("last")) || first, find = query.get("find") ?? "";
+  const [sections, setSections] = useState<{ title: string; page: number }[]>([]);
+  const [filter, setFilter] = useState("");
+  const [page, setPage] = useState(first);
+  const [spot, setSpot] = useState<Located | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => { call<typeof sections>(`/documents/${doc.id}/sections`).then(setSections).catch((e) => setError(e.message)); }, [doc.id]);
+  useEffect(() => {
+    let live = true;
+    setPage(first); setSpot(null);
+    if (find) call<Located>(`/documents/${doc.id}/locate?${new URLSearchParams({ quote: find, first: String(first), last: String(last) })}`).then((s) => { if (live) { setSpot(s); setPage(s.page); } }).catch(() => {});
+    return () => { live = false; };
+  }, [first, last, find]);
+  const shown = sections.filter((s) => s.title.toLowerCase().includes(filter.toLowerCase()));
+  return <div className="columns">{error && <Notice>{error}</Notice>}<nav aria-label="Sections"><label htmlFor="sec" className="hidden">Find a section</label><input id="sec" type="search" placeholder="Find a section" value={filter} onChange={(e) => setFilter(e.target.value)} />
+    <ul>{shown.map((s) => <li key={s.title}><button onClick={() => setPage(s.page)}><span>{s.title}</span><small>{s.page}</small></button></li>)}</ul></nav>
+    <PageView docId={doc.id} pages={doc.pages} page={page} boxes={spot?.page === page ? spot.boxes : NONE} onPage={setPage} /></div>;
 }
 const NONE: never[] = [];

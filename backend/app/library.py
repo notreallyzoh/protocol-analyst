@@ -42,20 +42,24 @@ def check_pdf(data: bytes) -> int:
     return pages
 
 
-def make_id(name: str, data: bytes) -> str:
+def make_id(name: str, data: bytes, taken: set[str] = frozenset()) -> str:
+    """The trial ID when the file name has one. A second version of the same trial becomes NCT…-v2."""
     trial = re.search(r"NCT\d{8}", name, re.I)
-    return trial.group().upper() if trial else f"DOC-{hashlib.sha256(data).hexdigest()[:8].upper()}"
+    base = trial.group().upper() if trial else f"DOC-{hashlib.sha256(data).hexdigest()[:8].upper()}"
+    return next(i for i in (base, *(f"{base}-v{n}" for n in range(2, 1000))) if i not in taken)
 
 
 def add(name: str, title: str, data: bytes) -> dict:
-    pages, doc_id = check_pdf(data), make_id(name, data)
-    digest = hashlib.sha256(data).hexdigest()
+    pages, digest = check_pdf(data), hashlib.sha256(data).hexdigest()
     with _jobs_lock:
         with pool().connection() as conn:
-            same = conn.execute("SELECT id FROM documents WHERE id=%s OR sha256 LIKE %s", (doc_id, digest + ":%")).fetchone()
-        if same or jobs.get(doc_id, {}).get("state") == "reading":
-            raise Rejected(f"This protocol is already in your library as {same['id'] if same else doc_id}.")
-        jobs[doc_id] = {"id": doc_id, "title": title, "pages": pages, "uploaded": True, "state": "reading", "error": None}
+            rows = conn.execute("SELECT id, sha256 FROM documents").fetchall()
+        reading = {j["id"]: j["digest"] for j in jobs.values() if j["state"] == "reading"}
+        same = next((i for i, d in [*((r["id"], r["sha256"].split(":")[0]) for r in rows), *reading.items()] if d == digest), None)
+        if same:
+            raise Rejected(f"This file is already in your library as {same}.")
+        doc_id = make_id(name, data, {r["id"] for r in rows} | set(reading))
+        jobs[doc_id] = {"id": doc_id, "title": title, "pages": pages, "uploaded": True, "state": "reading", "error": None, "digest": digest}
     path = UPLOAD_DIR / f"{doc_id}.pdf"
     path.write_bytes(data)
     path.with_suffix(".json").write_text(json.dumps({"title": title}), encoding="utf-8")

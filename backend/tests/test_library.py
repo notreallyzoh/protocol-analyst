@@ -41,3 +41,8 @@ def test_good_upload_and_ids():
     assert check_pdf(data) == 1
     assert make_id("Prot_nct01234567_v2.pdf", data) == "NCT01234567"
     assert make_id("../../etc/passwd", data).startswith("DOC-")
+
+
+def test_another_version_of_a_trial_gets_its_own_id():
+    assert make_id("NCT01234567_v2.pdf", b"x", {"NCT01234567"}) == "NCT01234567-v2"
+    assert make_id("NCT01234567_v3.pdf", b"x", {"NCT01234567", "NCT01234567-v2"}) == "NCT01234567-v3"

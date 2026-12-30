@@ -65,3 +65,27 @@ def search(query: str, doc_id: str | None = None, k: int = 6, mode: str = "hybri
     rows = rows[:pool_size]
     scores = rerank_scores(query, [f"{r['title']}\n{r['section']}\n{r['text']}" for r in rows])
     return [r for _, r in sorted(zip(scores, rows), key=lambda p: -p[0])][:k]
+
+
+def find(text: str, limit: int = 20) -> list[dict]:
+    """Search as you type: every word must appear, "quoted phrases" stay together, and the last word may be unfinished."""
+    text = text.replace("\0", "")
+    with pool().connection() as conn:
+        words = conn.execute("SELECT websearch_to_tsquery('english', %s)::text AS q", (text,)).fetchone()["q"]
+        if not words:
+            return []
+        rows = conn.execute(
+            """WITH hits AS (
+                 SELECT c.*, ts_rank_cd(c.tsv, q, 1) AS rank, q FROM chunks c, to_tsquery('simple', %(q)s) q
+                 WHERE c.tsv @@ q ORDER BY rank DESC, c.id LIMIT %(n)s)
+               SELECT h.id, h.doc_id, d.title, h.section, h.page_start, h.page_end,
+                 ts_headline('english', h.text, h.q, 'StartSel=⟦, StopSel=⟧, MaxFragments=1, MaxWords=24, MinWords=10') AS snippet
+               FROM hits h JOIN documents d ON d.id=h.doc_id ORDER BY h.rank DESC, h.id""",
+            {"q": words + ":*", "n": limit * 2}).fetchall()
+    seen, out = set(), []
+    for row in rows:  # neighbouring chunks overlap, so the same sentence can come back twice
+        key = (row["doc_id"], re.sub(r"\W+", "", row["snippet"]).lower())
+        if key not in seen:
+            seen.add(key)
+            out.append(row)
+    return out[:limit]

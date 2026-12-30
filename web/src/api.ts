@@ -10,7 +10,11 @@ export type Entry = {
   claims?: Claim[]; dropped?: Claim[]; passages: Passage[];
   inputs?: Record<string, number>; assumed?: Record<string, number>; result?: CalcResult;
 };
-export type Recent = { id: number; question: string; doc_id: string | null; kind: Kind; created_at: string };
+export type Recent = { id: number; question: string; doc_id: string | null; kind: Kind; claim: string | null; created_at: string };
+export type Hit = { id: number; doc_id: string; title: string; section: string; page_start: number; page_end: number; snippet: string };
+export type Part = [boolean, string];
+export type Change = { section: string; was: string | null; kind: "changed" | "added" | "removed"; old: Part[]; new: Part[]; old_page: number | null; new_page: number | null; numbers: boolean };
+export type Changes = { related: boolean; same: number; changes: Change[] };
 export type Source = { doc_id: string; section: string; page_start: number; page_end: number };
 export type Proposal = {
   id: number; doc_id: string; summary: string; status: "pending" | "approved" | "rejected";
@@ -20,12 +24,12 @@ export type Proposal = {
 export type Audit = { intact: boolean; total: number; entries: { id: number; at: string; event: string; detail: string }[] };
 export type Located = { page: number; boxes: { x: number; y: number; w: number; h: number }[] };
 
-export async function call<T>(path: string, body?: unknown, method = body === undefined ? "GET" : "POST"): Promise<T> {
+export async function call<T>(path: string, body?: unknown, method = body === undefined ? "GET" : "POST", signal?: AbortSignal): Promise<T> {
   const raw = body instanceof Blob;
   let res: Response;
   try {
     res = await fetch(`/api${path}`, {
-      method, body: body === undefined ? undefined : raw ? body : JSON.stringify(body),
+      method, signal, body: body === undefined ? undefined : raw ? body : JSON.stringify(body),
       headers: body === undefined ? undefined : { "Content-Type": raw ? "application/pdf" : "application/json" },
     });
   } catch { throw new Error("The app can't be reached. Check that it's still running."); }

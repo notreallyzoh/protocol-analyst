@@ -8,9 +8,10 @@ from fastapi.responses import FileResponse
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
-from . import agent, library, pages
+from . import agent, changes, library, pages
 from .config import LLM_URL
 from .db import audit, pool, verify_chain
+from .retrieve import find
 from .stats import CALCULATORS
 
 app = FastAPI(title="Private Protocol Analyst")
@@ -117,6 +118,20 @@ def locate(doc_id: str, first: int, last: int, quote: str = Query(max_length=100
     return pages.locate(library.path_of(find_document(doc_id)), quote, first, min(last, first + 5))
 
 
+@app.get("/api/changes")
+def compare_versions(old: str, new: str):
+    if old == new:
+        raise HTTPException(422, "Choose two different versions.")
+    a, b = find_document(old), find_document(new)
+    return changes.compare_files(library.path_of(a), library.path_of(b), (a["sha256"], b["sha256"]))
+
+
+@app.get("/api/find")
+def quick_search(q: str = Query(min_length=2, max_length=200)):
+    """Exact words across every protocol. Works without the language model."""
+    return find(q)
+
+
 @app.post("/api/ask")
 def ask(q: Question):
     try:
@@ -142,7 +157,8 @@ def questions():
     """The latest reply to each question, newest first."""
     with pool().connection() as conn:
         return conn.execute("""SELECT * FROM (
-            SELECT DISTINCT ON (question, doc_id) id, question, doc_id, reply->>'kind' AS kind, created_at
+            SELECT DISTINCT ON (question, doc_id) id, question, doc_id, reply->>'kind' AS kind,
+                   reply->'claims'->0->>'claim' AS claim, created_at
             FROM questions WHERE NOT in_table ORDER BY question, doc_id, id DESC) latest ORDER BY id DESC LIMIT 200""").fetchall()
 
 

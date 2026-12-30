@@ -1,9 +1,11 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
+import { Check, Copy, ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import { CalcResult, Claim, Design, Doc, Entry, Located, Passage, call } from "./api";
 
 export const go = (path: string) => { location.hash = path; };
 export const when = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+/** Questions about one protocol live inside its workspace. */
+export const questionLink = (q: { id: number; doc_id: string | null }) => q.doc_id ? `/protocols/${q.doc_id}/ask/${q.id}` : `/ask/${q.id}`;
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /** State that survives a reload. Storage can be full or blocked, and the app must still work. */
@@ -146,6 +148,13 @@ export function SendForReview({ entry }: { entry: Pick<Entry, "question" | "doc_
   return <div><button onClick={send} disabled={!target || state === "busy"}>Send for review</button>{!target && <small>Choose a protocol first.</small>}{error && <Notice>{error}</Notice>}</div>;
 }
 
+function CopyCited({ claim, passage }: { claim: Claim; passage: Passage }) {
+  const [state, setState] = useState("Copy with citation");
+  useEffect(() => { if (state === "Copy with citation") return; const t = setTimeout(() => setState("Copy with citation"), 2000); return () => clearTimeout(t); }, [state]);
+  const copy = () => navigator.clipboard.writeText(`${claim.claim}\n"${claim.quote}"\n${passage.doc_id}, ${passage.section}, page ${passage.page_start}`).then(() => setState("Copied"), () => setState("Couldn't copy"));
+  return <button onClick={copy}><Copy /> <span role="status">{state}</span></button>;
+}
+
 /** One reply with its evidence. Used on the Ask page and in the comparison table. */
 export function Answer({ entry, docs }: { entry: Entry; docs: Doc[] }) {
   const claims = entry.claims ?? [];
@@ -155,8 +164,8 @@ export function Answer({ entry, docs }: { entry: Entry; docs: Doc[] }) {
   return <div className={`answer ${open ? "with-source" : ""}`}>
     <article>
       {entry.kind === "answer" && <>
-        <ol className="claims">{claims.map((c, i) => { const p = entry.passages[c.source - 1]; return <li key={i}>
-          <button aria-pressed={open?.key === `c${i}`} onClick={() => show(c, i)}><strong>{c.claim}</strong><q>{c.quote}</q><span>{!entry.doc_id && `${p.doc_id} · `}{p.section}, page {p.page_start}{p.page_end > p.page_start && `–${p.page_end}`}</span></button></li>; })}</ol>
+        <ol className={`claims ${claims.length === 1 && claims[0].claim.length < 90 ? "short" : ""}`}>{claims.map((c, i) => { const p = entry.passages[c.source - 1]; return <li key={i}>
+          <button aria-pressed={open?.key === `c${i}`} onClick={() => show(c, i)}><strong>{c.claim}</strong><q><mark>{c.quote}</mark></q><span>{!entry.doc_id && `${p.doc_id} · `}{p.section}, page {p.page_start}{p.page_end > p.page_start && `–${p.page_end}`}</span></button></li>; })}</ol>
         <p className="checks"><Check /> Each quote was found in the document. Checks can still miss a wrong conclusion, so read the highlighted text.</p>
       </>}
       {entry.kind === "refusal" && <div className="refusal"><h2>No supported answer</h2><p>{entry.reason}</p></div>}
@@ -165,7 +174,7 @@ export function Answer({ entry, docs }: { entry: Entry; docs: Doc[] }) {
         <ul className="dropped">{entry.dropped.map((c, i) => <li key={i}>{c.claim}<small>{c.problem}</small></li>)}</ul></details>}
       {!!entry.passages.length && <details open={entry.kind === "refusal"} key={entry.id}><summary>{plural(entry.passages.length, "passage")} searched</summary>
         <ul className="passages">{entry.passages.map((p) => <li key={p.id}><button aria-pressed={open?.key === `p${p.id}`} onClick={() => setOpen({ passage: p, quote: "", key: `p${p.id}` })}>{p.section}<small>{p.doc_id}, page {p.page_start}</small></button></li>)}</ul></details>}
-      <footer>{entry.kind !== "refusal" && <SendForReview entry={entry} />}<small>{when(entry.created_at)}, {entry.seconds}s on this machine</small></footer>
+      <footer>{entry.kind !== "refusal" && <SendForReview entry={entry} />}{claims.length > 0 && open?.key[0] === "c" && <CopyCited claim={claims[Number(open.key.slice(1))] ?? claims[0]} passage={open.passage} />}<small>{when(entry.created_at)}, {entry.seconds}s on this machine</small></footer>
     </article>
     {open && <SourcePanel passage={open.passage} quote={open.quote} docs={docs} />}
   </div>;
