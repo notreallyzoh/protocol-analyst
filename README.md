@@ -4,6 +4,8 @@ Ask questions about clinical trial protocols and get answers backed by exact quo
 
 In this field a believable wrong answer is worse than a crash. So every claim must carry a quote that really exists in the document, numbers come from tested code instead of the language model, and the system refuses when it can't back an answer.
 
+![The answer "112 subjects are planned for Part B" on the left, with the exact sentence highlighted in the protocol on the right](docs/screenshot.png)
+
 ## How it works
 
 1. **Route.** A local model (Qwen3-4B on vLLM) picks a tool: search the protocols, or run a sample-size calculation.
