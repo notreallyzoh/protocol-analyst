@@ -1,0 +1,215 @@
+{
+ "questions": 24,
+ "modes": {
+  "one_protocol/keyword/corrected_key": {
+   "top3": 11,
+   "top6": 14,
+   "mrr": 0.351,
+   "missed": [
+    "NCT00923936: What is the primary objective of the study?",
+    "NCT00923936: What platelet count is required for eligibility?",
+    "NCT00967369: What performance status is required to enter the trial?",
+    "NCT01572480: What creatinine level is required for eligibility?",
+    "NCT02272790: What is the primary endpoint?",
+    "NCT02272790: Which ECOG performance status scores are eligible?",
+    "NCT02272790: How often are patients followed for survival status?",
+    "NCT02411591: What is the primary objective of this study?",
+    "NCT02843074: What dose of elotuzumab is given in the first cycles?",
+    "NCT04374630: What platelet count is required at entry?"
+   ]
+  },
+  "one_protocol/keyword/original_key": {
+   "top3": 11,
+   "top6": 13,
+   "mrr": 0.319,
+   "missed": [
+    "NCT00923936: What is the primary objective of the study?",
+    "NCT00923936: What platelet count is required for eligibility?",
+    "NCT00967369: What performance status is required to enter the trial?",
+    "NCT01572480: What creatinine level is required for eligibility?",
+    "NCT02155647: How many subjects are planned for Part B?",
+    "NCT02272790: What is the primary endpoint?",
+    "NCT02272790: Which ECOG performance status scores are eligible?",
+    "NCT02272790: How often are patients followed for survival status?",
+    "NCT02411591: What is the primary objective of this study?",
+    "NCT02843074: What dose of elotuzumab is given in the first cycles?",
+    "NCT04374630: What platelet count is required at entry?"
+   ]
+  },
+  "one_protocol/vector/corrected_key": {
+   "top3": 14,
+   "top6": 17,
+   "mrr": 0.526,
+   "missed": [
+    "NCT00923936: What is the primary objective of the study?",
+    "NCT00967369: What is the maximum number of patients that will be accrued?",
+    "NCT02155647: How many subjects are planned for Part B?",
+    "NCT02272790: What is the primary endpoint?",
+    "NCT02411591: What is the primary objective of this study?",
+    "NCT02843074: What dose of elotuzumab is given in the first cycles?",
+    "NCT04374630: What is the primary endpoint?"
+   ]
+  },
+  "one_protocol/vector/original_key": {
+   "top3": 13,
+   "top6": 16,
+   "mrr": 0.484,
+   "missed": [
+    "NCT00923936: What is the primary objective of the study?",
+    "NCT00967369: What is the maximum number of patients that will be accrued?",
+    "NCT02155647: What is the primary endpoint of Part A?",
+    "NCT02155647: How many subjects are planned for Part B?",
+    "NCT02272790: What is the primary endpoint?",
+    "NCT02411591: What is the primary objective of this study?",
+    "NCT02843074: What dose of elotuzumab is given in the first cycles?",
+    "NCT04374630: What is the primary endpoint?"
+   ]
+  },
+  "one_protocol/hybrid/corrected_key": {
+   "top3": 14,
+   "top6": 19,
+   "mrr": 0.456,
+   "missed": [
+    "NCT02272790: What is the primary endpoint?",
+    "NCT02272790: How often are patients followed for survival status?",
+    "NCT02411591: What is the primary objective of this study?",
+    "NCT02843074: What dose of elotuzumab is given in the first cycles?",
+    "NCT04374630: What is the primary endpoint?"
+   ]
+  },
+  "one_protocol/hybrid/original_key": {
+   "top3": 13,
+   "top6": 18,
+   "mrr": 0.422,
+   "missed": [
+    "NCT02155647: How many subjects are planned for Part B?",
+    "NCT02272790: What is the primary endpoint?",
+    "NCT02272790: How often are patients followed for survival status?",
+    "NCT02411591: What is the primary objective of this study?",
+    "NCT02843074: What dose of elotuzumab is given in the first cycles?",
+    "NCT04374630: What is the primary endpoint?"
+   ]
+  },
+  "one_protocol/hybrid_rerank/corrected_key": {
+   "top3": 22,
+   "top6": 24,
+   "mrr": 0.698,
+   "missed": []
+  },
+  "one_protocol/hybrid_rerank/original_key": {
+   "top3": 19,
+   "top6": 21,
+   "mrr": 0.594,
+   "missed": [
+    "NCT02155647: What is the primary endpoint of Part A?",
+    "NCT02155647: How many subjects are planned for Part B?",
+    "NCT02411591: What is the primary objective of this study?"
+   ]
+  },
+  "all_protocols/keyword/corrected_key": {
+   "top3": 11,
+   "top6": 14,
+   "mrr": 0.351,
+   "missed": [
+    "NCT00923936: What is the primary objective of the study?",
+    "NCT00923936: What platelet count is required for eligibility?",
+    "NCT00967369: What performance status is required to enter the trial?",
+    "NCT01572480: What creatinine level is required for eligibility?",
+    "NCT02272790: What is the primary endpoint?",
+    "NCT02272790: Which ECOG performance status scores are eligible?",
+    "NCT02272790: How often are patients followed for survival status?",
+    "NCT02411591: What is the primary objective of this study?",
+    "NCT02843074: What dose of elotuzumab is given in the first cycles?",
+    "NCT04374630: What platelet count is required at entry?"
+   ]
+  },
+  "all_protocols/keyword/original_key": {
+   "top3": 11,
+   "top6": 13,
+   "mrr": 0.319,
+   "missed": [
+    "NCT00923936: What is the primary objective of the study?",
+    "NCT00923936: What platelet count is required for eligibility?",
+    "NCT00967369: What performance status is required to enter the trial?",
+    "NCT01572480: What creatinine level is required for eligibility?",
+    "NCT02155647: How many subjects are planned for Part B?",
+    "NCT02272790: What is the primary endpoint?",
+    "NCT02272790: Which ECOG performance status scores are eligible?",
+    "NCT02272790: How often are patients followed for survival status?",
+    "NCT02411591: What is the primary objective of this study?",
+    "NCT02843074: What dose of elotuzumab is given in the first cycles?",
+    "NCT04374630: What platelet count is required at entry?"
+   ]
+  },
+  "all_protocols/vector/corrected_key": {
+   "top3": 14,
+   "top6": 17,
+   "mrr": 0.526,
+   "missed": [
+    "NCT00923936: What is the primary objective of the study?",
+    "NCT00967369: What is the maximum number of patients that will be accrued?",
+    "NCT02155647: How many subjects are planned for Part B?",
+    "NCT02272790: What is the primary endpoint?",
+    "NCT02411591: What is the primary objective of this study?",
+    "NCT02843074: What dose of elotuzumab is given in the first cycles?",
+    "NCT04374630: What is the primary endpoint?"
+   ]
+  },
+  "all_protocols/vector/original_key": {
+   "top3": 13,
+   "top6": 16,
+   "mrr": 0.484,
+   "missed": [
+    "NCT00923936: What is the primary objective of the study?",
+    "NCT00967369: What is the maximum number of patients that will be accrued?",
+    "NCT02155647: What is the primary endpoint of Part A?",
+    "NCT02155647: How many subjects are planned for Part B?",
+    "NCT02272790: What is the primary endpoint?",
+    "NCT02411591: What is the primary objective of this study?",
+    "NCT02843074: What dose of elotuzumab is given in the first cycles?",
+    "NCT04374630: What is the primary endpoint?"
+   ]
+  },
+  "all_protocols/hybrid/corrected_key": {
+   "top3": 14,
+   "top6": 19,
+   "mrr": 0.456,
+   "missed": [
+    "NCT02272790: What is the primary endpoint?",
+    "NCT02272790: How often are patients followed for survival status?",
+    "NCT02411591: What is the primary objective of this study?",
+    "NCT02843074: What dose of elotuzumab is given in the first cycles?",
+    "NCT04374630: What is the primary endpoint?"
+   ]
+  },
+  "all_protocols/hybrid/original_key": {
+   "top3": 13,
+   "top6": 18,
+   "mrr": 0.422,
+   "missed": [
+    "NCT02155647: How many subjects are planned for Part B?",
+    "NCT02272790: What is the primary endpoint?",
+    "NCT02272790: How often are patients followed for survival status?",
+    "NCT02411591: What is the primary objective of this study?",
+    "NCT02843074: What dose of elotuzumab is given in the first cycles?",
+    "NCT04374630: What is the primary endpoint?"
+   ]
+  },
+  "all_protocols/hybrid_rerank/corrected_key": {
+   "top3": 22,
+   "top6": 24,
+   "mrr": 0.698,
+   "missed": []
+  },
+  "all_protocols/hybrid_rerank/original_key": {
+   "top3": 19,
+   "top6": 21,
+   "mrr": 0.594,
+   "missed": [
+    "NCT02155647: What is the primary endpoint of Part A?",
+    "NCT02155647: How many subjects are planned for Part B?",
+    "NCT02411591: What is the primary objective of this study?"
+   ]
+  }
+ }
+}

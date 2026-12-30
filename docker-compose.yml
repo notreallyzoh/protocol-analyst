@@ -1,0 +1,45 @@
+# Only "web" can be reached from the host. The database, API and model sit on an
+# internal network with no route to the internet, so protocol text cannot leave.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment: {POSTGRES_USER: analyst, POSTGRES_PASSWORD: "${DB_PASSWORD:-local-dev-only}", POSTGRES_DB: analyst}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    networks: [private]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U analyst"], interval: 3s, retries: 20}
+
+  llm:
+    image: vllm/vllm-openai:v0.36.0-x86_64-zstd
+    command: >
+      --model /model --served-model-name qwen3-4b --max-model-len 8192
+      --gpu-memory-utilization 0.85 --max-num-seqs 4 --enable-prefix-caching
+    environment: {HF_HUB_OFFLINE: "1", VLLM_NO_USAGE_STATS: "1", DO_NOT_TRACK: "1"}
+    volumes: ["./models/qwen3-4b-awq:/model:ro"]
+    networks: [private]
+    shm_size: 1gb
+    mem_limit: 5g  # hitting a limit stops one container; without it the whole Docker VM can freeze
+    deploy: {resources: {reservations: {devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]}}}
+
+  api:
+    build: backend
+    environment:
+      DATABASE_URL: "postgresql://analyst:${DB_PASSWORD:-local-dev-only}@db:5432/analyst"
+      LLM_URL: http://llm:8000/v1
+      MODELS_DIR: /models
+      PDF_DIR: /data/pdfs
+      PYTHONPATH: /srv
+    volumes: ["./models:/models:ro", "./data:/data:ro", "./eval:/eval:ro"]
+    networks: [private]
+    mem_limit: 2g
+    depends_on: {db: {condition: service_healthy}}
+
+  web:
+    build: web
+    ports: ["127.0.0.1:8090:80"]
+    networks: [private, edge]
+    depends_on: [api]
+
+networks:
+  private: {internal: true}
+  edge: {}
+volumes: {dbdata: {}}

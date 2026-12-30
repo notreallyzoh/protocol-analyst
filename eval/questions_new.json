@@ -1,0 +1,145 @@
+[
+ {
+  "type": "answerable",
+  "doc_id": "NCT00923936",
+  "question": "What minimum life expectancy is required?",
+  "evidence": "Life expectancy > 6 months",
+  "answer": "6 months|six months"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT00923936",
+  "question": "What haemoglobin level is needed to be eligible?",
+  "evidence": "Hemoglobin > 9 g/dl",
+  "answer": "\\b9\\b"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT00967369",
+  "question": "What baseline haemoglobin is required?",
+  "evidence": "hemoglobin ≥ ?8 g/dL",
+  "answer": "\\b8\\b"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT01572480",
+  "question": "What is the carfilzomib dose after one dose-level reduction?",
+  "evidence": "One level dose reduction.{0,90}27 mg/m2",
+  "answer": "27"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02155647",
+  "question": "What life expectancy must a subject have to enter the trial?",
+  "evidence": "life expectancy of more than 12 weeks",
+  "answer": "12 weeks|twelve weeks"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02155647",
+  "question": "After how many subjects does the futility interim analysis take place in Part A?",
+  "evidence": "interim analysis for futility after 20 subjects|futility.{0,80}20 subjects",
+  "answer": "\\b20\\b|twenty"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02272790",
+  "question": "What response rates are assumed under the null and alternative hypotheses?",
+  "evidence": "null hypothesis of an ORR of 10% versus an alternative hypothesis with an ORR of 30%",
+  "answer": "10 ?%.*30 ?%"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02411591",
+  "question": "What 3-month PFS rate does the Part B null hypothesis assume?",
+  "evidence": "true 3-month PFS rate is 50%",
+  "answer": "50 ?%"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02513472",
+  "question": "What ORR is assumed for the historical control?",
+  "evidence": "historical control is assumed to be 30%|historical.{0,60}30%",
+  "answer": "30 ?%"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02843074",
+  "question": "How many patients are needed to test the hypothesis about IFR, and with what power?",
+  "evidence": "48 patients are required in order to have 85% power",
+  "answer": "48"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02843074",
+  "question": "How long after the last dose must contraception continue?",
+  "evidence": "28 days following (the )?last dose",
+  "answer": "28 days"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02879617",
+  "question": "What life expectancy is required for inclusion?",
+  "evidence": "Life expectancy of greater than 12 weeks",
+  "answer": "12 weeks|twelve weeks"
+ },
+ {
+  "type": "answerable",
+  "doc_id": null,
+  "question": "In the afuresertib trial, in what ratio are patients randomized?",
+  "evidence": "randomi[sz]ed.{0,40}2:1",
+  "answer": "2 ?: ?1"
+ },
+ {
+  "type": "answerable",
+  "doc_id": null,
+  "question": "In the trial of avelumab for Merkel cell carcinoma, what dose is given?",
+  "evidence": "avelumab.{0,120}10 mg/kg|10 mg/kg.{0,120}avelumab",
+  "answer": "10 mg/kg"
+ },
+ {
+  "type": "unanswerable",
+  "doc_id": "NCT02155647",
+  "question": "How many subjects had died by the end of the study?"
+ },
+ {
+  "type": "unanswerable",
+  "doc_id": "NCT02272790",
+  "question": "What dose of pembrolizumab do patients receive?"
+ },
+ {
+  "type": "unanswerable",
+  "doc_id": "NCT00967369",
+  "question": "What is the name of the patient advocacy group that funded this trial?"
+ },
+ {
+  "type": "unanswerable",
+  "doc_id": "NCT04374630",
+  "question": "What was the hazard ratio for progression-free survival in the final results of this trial?"
+ },
+ {
+  "type": "unanswerable",
+  "doc_id": null,
+  "question": "Calculate a Simon two-stage design with a null response rate of 15%."
+ },
+ {
+  "type": "calculation",
+  "doc_id": null,
+  "question": "Give me a Simon two-stage design: null response 20%, target response 40%.",
+  "tool": "simon_two_stage",
+  "expect": {
+   "optimal": [
+    3,
+    13,
+    12,
+    43
+   ],
+   "minimax": [
+    4,
+    18,
+    10,
+    33
+   ]
+  }
+ }
+]

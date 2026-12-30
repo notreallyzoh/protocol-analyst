@@ -1,0 +1,86 @@
+{
+ "data/pdfs/NCT02879617.pdf": {
+  "url": "https://cdn.clinicaltrials.gov/large-docs/17/NCT02879617/Prot_SAP_000.pdf",
+  "sha256": "940ca1af2f822420baebe1bca3cff4f62fde914cdf23244d8289839b82d84104"
+ },
+ "data/pdfs/NCT02272790.pdf": {
+  "url": "https://cdn.clinicaltrials.gov/large-docs/90/NCT02272790/Prot_000.pdf",
+  "sha256": "fbc26b1f5e7c608dbb7667330fd4f0ee707cab8604842c522cbc43821129b6ff"
+ },
+ "data/pdfs/NCT02411591.pdf": {
+  "url": "https://cdn.clinicaltrials.gov/large-docs/91/NCT02411591/Prot_000.pdf",
+  "sha256": "a2f6941d9f1c20eb99e4a3ee2c7a55e9d7c3b2c0ae27c806fb7a2129b5214c35"
+ },
+ "data/pdfs/NCT02843074.pdf": {
+  "url": "https://cdn.clinicaltrials.gov/large-docs/74/NCT02843074/Prot_SAP_000.pdf",
+  "sha256": "0311081da3b0051d2618ab35f7dde10b7b354a0f55791fd4166b8fd22df6ae43"
+ },
+ "data/pdfs/NCT02513472.pdf": {
+  "url": "https://cdn.clinicaltrials.gov/large-docs/72/NCT02513472/Prot_000.pdf",
+  "sha256": "81341ac4faa30ccc865305452b8726499c9a48eccdf7fce374887508599473ee"
+ },
+ "data/pdfs/NCT04374630.pdf": {
+  "url": "https://cdn.clinicaltrials.gov/large-docs/30/NCT04374630/Prot_000.pdf",
+  "sha256": "27e7fc7e02ceffa3264e7a7da13578ec5b48406f5a71fdbb065b5951d14c647d"
+ },
+ "data/pdfs/NCT00923936.pdf": {
+  "url": "https://cdn.clinicaltrials.gov/large-docs/36/NCT00923936/Prot_000.pdf",
+  "sha256": "54a70e27e28114b04f4c6bde90c789e17e40d390969e25e610bd470efa9d01f5"
+ },
+ "data/pdfs/NCT01572480.pdf": {
+  "url": "https://cdn.clinicaltrials.gov/large-docs/80/NCT01572480/Prot_SAP_002.pdf",
+  "sha256": "d6169c3dee54f731199aa7e24fc79fe55df77f523b7325297d03b2c78f8cc407"
+ },
+ "data/pdfs/NCT00967369.pdf": {
+  "url": "https://cdn.clinicaltrials.gov/large-docs/69/NCT00967369/Prot_SAP_000.pdf",
+  "sha256": "688266ff1799bc58b2f24e7173f4e0096366d753beb8e8b869c8c2795d2b2742"
+ },
+ "data/pdfs/NCT02155647.pdf": {
+  "url": "https://cdn.clinicaltrials.gov/large-docs/47/NCT02155647/Prot_001.pdf",
+  "sha256": "151796e30a98b8e467129f207922c316581ed1136ee27adc3d02991875aa77d3"
+ },
+ "models/bge-small/model.onnx": {
+  "url": "https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/onnx/model.onnx",
+  "sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35"
+ },
+ "models/bge-small/tokenizer.json": {
+  "url": "https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/main/tokenizer.json",
+  "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+ },
+ "models/reranker/model.onnx": {
+  "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/onnx/model.onnx",
+  "sha256": "5d3e70fd0c9ff14b9b5169a51e957b7a9c74897afd0a35ce4bd318150c1d4d4a"
+ },
+ "models/reranker/tokenizer.json": {
+  "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/main/tokenizer.json",
+  "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+ },
+ "models/qwen3-4b-awq/config.json": {
+  "url": "https://huggingface.co/Qwen/Qwen3-4B-AWQ/resolve/main/config.json",
+  "sha256": "cf74d40352c502483cca3a94fd8037dce0d7b31c21831f1721ff6ee360b50075"
+ },
+ "models/qwen3-4b-awq/generation_config.json": {
+  "url": "https://huggingface.co/Qwen/Qwen3-4B-AWQ/resolve/main/generation_config.json",
+  "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+ },
+ "models/qwen3-4b-awq/merges.txt": {
+  "url": "https://huggingface.co/Qwen/Qwen3-4B-AWQ/resolve/main/merges.txt",
+  "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+ },
+ "models/qwen3-4b-awq/model.safetensors": {
+  "url": "https://huggingface.co/Qwen/Qwen3-4B-AWQ/resolve/main/model.safetensors",
+  "sha256": "a7043493ebd993f5fea18794ad7b5b3e064a52023f392a7fcce7ce0984c341f0"
+ },
+ "models/qwen3-4b-awq/tokenizer.json": {
+  "url": "https://huggingface.co/Qwen/Qwen3-4B-AWQ/resolve/main/tokenizer.json",
+  "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+ },
+ "models/qwen3-4b-awq/tokenizer_config.json": {
+  "url": "https://huggingface.co/Qwen/Qwen3-4B-AWQ/resolve/main/tokenizer_config.json",
+  "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+ },
+ "models/qwen3-4b-awq/vocab.json": {
+  "url": "https://huggingface.co/Qwen/Qwen3-4B-AWQ/resolve/main/vocab.json",
+  "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+ }
+}

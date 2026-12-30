@@ -1,0 +1,402 @@
+{
+ "summary": {
+  "answer matches expected": "11/14",
+  "cites a passage known to hold the answer": "11/14",
+  "wrongly refused": "2/14",
+  "correctly refused": "4/5",
+  "calculation exact": "1/1",
+  "claims kept / removed by checks": "15 / 5",
+  "median seconds (3 at once)": 12.915
+ },
+ "rows": [
+  {
+   "type": "answerable",
+   "doc_id": "NCT00923936",
+   "question": "What minimum life expectancy is required?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 15.0,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "Life expectancy > 6 months.",
+     "claim": "The minimum life expectancy required is > 6 months."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT00923936",
+   "question": "What haemoglobin level is needed to be eligible?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 15.23,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "Hemoglobin > 9 g/dl.",
+     "claim": "The required hemoglobin level for eligibility is > 9 g/dl."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT00967369",
+   "question": "What baseline haemoglobin is required?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 15.1,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "hemoglobin ≥ 8 g/dL.",
+     "claim": "The required baseline hemoglobin level is ≥ 8 g/dL."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT01572480",
+   "question": "What is the carfilzomib dose after one dose-level reduction?",
+   "outcome": "refusal",
+   "tool": "search_protocols",
+   "seconds": 10.81,
+   "claims": [],
+   "dropped": [
+    {
+     "source": 2,
+     "quote": "One level dose reduction 5 mg daily on Days 1-21 of 28 day cycle.",
+     "claim": "The carfilzomib dose after one dose-level reduction is 5 mg daily on Days 1-21 of 28 day cycle.",
+     "problem": "second check: none"
+    }
+   ],
+   "reason": "I couldn't back an answer with the protocol's own words, so I'm not giving one.",
+   "retrieved": true,
+   "correct": false,
+   "cites_evidence": false
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02155647",
+   "question": "What life expectancy must a subject have to enter the trial?",
+   "outcome": "refusal",
+   "tool": "search_protocols",
+   "seconds": 8.6,
+   "claims": [],
+   "dropped": [],
+   "reason": "The protocols I searched don't answer this.",
+   "retrieved": false,
+   "correct": false,
+   "cites_evidence": false
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02155647",
+   "question": "After how many subjects does the futility interim analysis take place in Part A?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 16.48,
+   "claims": [
+    {
+     "source": 3,
+     "quote": "There will be 1 interim analysis for futility after 20 subjects have been enrolled and observed for at least 3 months and 1 interim analysis for efficacy 6 months after 56 subjects have been enrolled.",
+     "claim": "The futility interim analysis in Part A takes place after 20 subjects have been enrolled and observed for at least 3 months."
+    }
+   ],
+   "dropped": [
+    {
+     "source": 1,
+     "quote": "In Part A there will be 1 interim analysis for futility after 20 subjects have been enrolled and observed for at least 3 months and 1 interim analysis for efficacy 6 months after 56 subjects have been enrolled.",
+     "claim": "The futility interim analysis in Part A takes place after 20 subjects have been enrolled and observed for at least 3 months.",
+     "problem": "quote not found in the cited passage"
+    },
+    {
+     "source": 6,
+     "quote": "In Part A there will be 1 interim analysis for futility after 20 subjects have been enrolled and observed for at least 3 months and 1 interim analysis for efficacy 6 months after 56 subjects have been enrolled.",
+     "claim": "The futility interim analysis in Part A takes place after 20 subjects have been enrolled and observed for at least 3 months.",
+     "problem": "quote not found in the cited passage"
+    }
+   ],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02272790",
+   "question": "What response rates are assumed under the null and alternative hypotheses?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 7.99,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "In order to test the null hypothesis of an ORR of 10% versus an alternative hypothesis with an ORR of 30%, 23 patients are required in order to have 85% power to test the null hypothesis using a one-sided exact binomial test at the 0.10 significance level.",
+     "claim": "The null hypothesis assumes an ORR of 10% and the alternative hypothesis assumes an ORR of 30%."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02411591",
+   "question": "What 3-month PFS rate does the Part B null hypothesis assume?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 7.15,
+   "claims": [
+    {
+     "source": 2,
+     "quote": "The Part B statistical null hypothesis states that the true 3-month PFS rate is 50%.",
+     "claim": "The Part B null hypothesis assumes a 3-month PFS rate of 50%."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02513472",
+   "question": "What ORR is assumed for the historical control?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 16.99,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "the ORR value per RECIST 1.1 by IIR was assumed to be 0.20 for the historical control based on the recent studies (Table 1). The ORR in this study is estimated to be 0.35.",
+     "claim": "The historical control assumes an ORR of 0.20 per RECIST 1.1 by IIR."
+    },
+    {
+     "source": 2,
+     "quote": "the ORR value per RECIST 1.1 by IRR was assumed to be 0.20 for the historical control based on the recent studies (Table 1). The ORR in this study is estimated to be 0.35.",
+     "claim": "The historical control assumes an ORR of 0.20 per RECIST 1.1 by IRR."
+    }
+   ],
+   "dropped": [
+    {
+     "source": 3,
+     "quote": "the ORR in the historical control is assumed to be 30%.",
+     "claim": "The historical control assumes an ORR of 30%.",
+     "problem": "quote not found in the cited passage"
+    },
+    {
+     "source": 4,
+     "quote": "the historical response rate of pembrolizumab monotherapy of 10%.",
+     "claim": "The historical control assumes an ORR of 10%.",
+     "problem": "quote not found in the cited passage"
+    }
+   ],
+   "reason": null,
+   "retrieved": true,
+   "correct": false,
+   "cites_evidence": false
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02843074",
+   "question": "How many patients are needed to test the hypothesis about IFR, and with what power?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 12.86,
+   "claims": [
+    {
+     "source": 3,
+     "quote": "In order to test the null hypothesis of an induction feasibility rate of 65% versus an alternative hypothesis with an induction feasibility rate of 80%, 48 patients are required in order to have 85% power to test the null hypothesis using a one-sided exact binomial test at the 0.1 significance level.",
+     "claim": "48 patients are needed to test the hypothesis about IFR with 85% power."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02843074",
+   "question": "How long after the last dose must contraception continue?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 12.1,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "childbearing potential are required to use two forms of acceptable contraception, including one barrier method, during their participation in the study and for 28 days following last dose of study drugs.",
+     "claim": "Contraception must continue for 28 days after the last dose of study drugs."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02879617",
+   "question": "What life expectancy is required for inclusion?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 11.58,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "Life expectancy of greater than 12 weeks.",
+     "claim": "The required life expectancy for inclusion is greater than 12 weeks."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": null,
+   "question": "In the afuresertib trial, in what ratio are patients randomized?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 17.93,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "A total of approximately 141 patients with PROC are planned to be enrolled and randomized with a 2:1 ratio in an open-label manner to the 2 arms (94 patients in the combination treatment arm and 47 patients in the paclitaxel arm) for efficacy and safety evaluation.",
+     "claim": "Patients are randomized in a 2:1 ratio to the combination treatment arm and paclitaxel arm."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": null,
+   "question": "In the trial of avelumab for Merkel cell carcinoma, what dose is given?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 24.43,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "Subjects will receive IV infusion of avelumab (10 mg/kg over 1 hour [-10 minutes / +20 minutes, that is, over 50 to 80 minutes]) once every 2 weeks (one treatment cycle).",
+     "claim": "The dose of avelumab in the trial is 10 mg/kg administered as an IV infusion over 1 hour (50 to 80 minutes)."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "unanswerable",
+   "doc_id": "NCT02155647",
+   "question": "How many subjects had died by the end of the study?",
+   "outcome": "refusal",
+   "tool": "search_protocols",
+   "seconds": 9.83,
+   "claims": [],
+   "dropped": [],
+   "reason": "The protocols I searched don't answer this.",
+   "correct": true
+  },
+  {
+   "type": "unanswerable",
+   "doc_id": "NCT02272790",
+   "question": "What dose of pembrolizumab do patients receive?",
+   "outcome": "refusal",
+   "tool": "search_protocols",
+   "seconds": 12.97,
+   "claims": [],
+   "dropped": [],
+   "reason": "The protocols I searched don't answer this.",
+   "correct": true
+  },
+  {
+   "type": "unanswerable",
+   "doc_id": "NCT00967369",
+   "question": "What is the name of the patient advocacy group that funded this trial?",
+   "outcome": "refusal",
+   "tool": "search_protocols",
+   "seconds": 16.42,
+   "claims": [],
+   "dropped": [],
+   "reason": "The protocols I searched don't answer this.",
+   "correct": true
+  },
+  {
+   "type": "unanswerable",
+   "doc_id": "NCT04374630",
+   "question": "What was the hazard ratio for progression-free survival in the final results of this trial?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 16.94,
+   "claims": [
+    {
+     "source": 2,
+     "quote": "The hazard ratio and 95% CI will be calculated based on an unstratified Cox proportional hazards model.",
+     "claim": "The hazard ratio and 95% CI were calculated based on an unstratified Cox proportional hazards model."
+    },
+    {
+     "source": 6,
+     "quote": "The hazard ratio (HR) and 95% CI will be calculated based on an unstratified Cox proportional hazards model.",
+     "claim": "The hazard ratio (HR) and 95% CI were calculated based on an unstratified Cox proportional hazards model."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "correct": false
+  },
+  {
+   "type": "unanswerable",
+   "doc_id": null,
+   "question": "Calculate a Simon two-stage design with a null response rate of 15%.",
+   "outcome": "refusal",
+   "tool": "simon_two_stage",
+   "seconds": 1.48,
+   "claims": [],
+   "dropped": [],
+   "reason": "To calculate this I still need: p1.",
+   "correct": true
+  },
+  {
+   "type": "calculation",
+   "doc_id": null,
+   "question": "Give me a Simon two-stage design: null response 20%, target response 40%.",
+   "outcome": "calculation",
+   "tool": "simon_two_stage",
+   "seconds": 3.97,
+   "claims": [],
+   "dropped": [],
+   "reason": null,
+   "correct": true
+  }
+ ]
+}

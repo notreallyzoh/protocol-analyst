@@ -1,0 +1,234 @@
+[
+ {
+  "type": "answerable",
+  "doc_id": "NCT00923936",
+  "question": "What is the primary objective of the study?",
+  "evidence": "primary objective is to estimate the (overall response rate|ORR)",
+  "answer": "response rate|ORR"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT00923936",
+  "question": "What ECOG performance status is allowed for enrolment?",
+  "evidence": "ECOG performance status ≤ 2",
+  "answer": "2"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT00923936",
+  "question": "How many evaluable patients will be accrued in each cohort?",
+  "evidence": "10 evaluable patients",
+  "answer": "\\b(10|ten)\\b"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT00923936",
+  "question": "What platelet count is required for eligibility?",
+  "evidence": "Platelets > 75,000",
+  "answer": "75,?000"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT00967369",
+  "question": "What is the maximum number of patients that will be accrued?",
+  "evidence": "maximum of 50 patients",
+  "answer": "50"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT00967369",
+  "question": "What performance status is required to enter the trial?",
+  "evidence": "performance status of less than or equal to 2",
+  "answer": "2"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT01572480",
+  "question": "How many evaluable patients are planned?",
+  "evidence": "50 evaluable patients",
+  "answer": "50"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT01572480",
+  "question": "What is the primary objective?",
+  "evidence": "assess the response rate of CRd|MRD\\(-\\) CR rate",
+  "answer": "MRD|response"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT01572480",
+  "question": "What creatinine level is required for eligibility?",
+  "evidence": "creatinine < ?2",
+  "answer": "2"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02155647",
+  "question": "What dose of avelumab is given, and how often?",
+  "evidence": "10 mg/kg.{0,140}once every 2.weeks?",
+  "answer": "10 mg/kg"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02155647",
+  "question": "What is the primary endpoint of Part A?",
+  "evidence": "primary endpoint for the trial is the confirmed BOR",
+  "answer": "BOR|best overall response"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02155647",
+  "question": "How many subjects are planned for Part B?",
+  "evidence": "total sample size is 112 subjects",
+  "answer": "112"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02272790",
+  "question": "What is the primary endpoint?",
+  "evidence": "primary endpoint of ORR",
+  "answer": "ORR|response rate"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02272790",
+  "question": "Which ECOG performance status scores are eligible?",
+  "evidence": "\\(PS\\) score of 0-1",
+  "answer": "0\\s?(-|–|to|or)\\s?1"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02272790",
+  "question": "How often are patients followed for survival status?",
+  "evidence": "every 3 months \\(±1 week\\) for survival",
+  "answer": "3 months|three months"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02411591",
+  "question": "What creatinine clearance is required for inclusion?",
+  "evidence": "creatinine clearance >50 mL/min",
+  "answer": "50"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02411591",
+  "question": "What is the primary objective of this study?",
+  "evidence": "primary objective of this study is to evaluate the safety and tolerability",
+  "answer": "safety"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02513472",
+  "question": "What doses of eribulin and pembrolizumab are used in Phase 2?",
+  "evidence": "1\\.4 mg/m2.{0,140}pembrolizumab 200 mg",
+  "answer": "1\\.4 mg/m|200 mg"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02513472",
+  "question": "How long must serious events and events of clinical interest be followed?",
+  "evidence": "followed for 90 days",
+  "answer": "90"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02843074",
+  "question": "How is the primary endpoint IFR defined?",
+  "evidence": "percentage of patients successfully completing 4 cycles",
+  "answer": "4 cycles|four cycles"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02843074",
+  "question": "What dose of elotuzumab is given in the first cycles?",
+  "evidence": "10 mg/kg IV on Days 1, 8, 15",
+  "answer": "10 mg/kg"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT02879617",
+  "question": "What median survival is the 90% confidence interval designed to exclude?",
+  "evidence": "median survival to exclude 5 months",
+  "answer": "5 months|five months"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT04374630",
+  "question": "What is the primary endpoint?",
+  "evidence": "primary endpoint of this study is PFS",
+  "answer": "PFS|progression.free"
+ },
+ {
+  "type": "answerable",
+  "doc_id": "NCT04374630",
+  "question": "What platelet count is required at entry?",
+  "evidence": "Platelets ≥ 100,000",
+  "answer": "100,?000"
+ },
+ {
+  "type": "unanswerable",
+  "doc_id": "NCT00923936",
+  "question": "What dose of nivolumab is given in the maintenance phase?"
+ },
+ {
+  "type": "unanswerable",
+  "doc_id": "NCT02155647",
+  "question": "What is the total budget for the trial in US dollars?"
+ },
+ {
+  "type": "unanswerable",
+  "doc_id": "NCT02879617",
+  "question": "What was the final observed median overall survival in this trial?"
+ },
+ {
+  "type": "calculation",
+  "doc_id": null,
+  "question": "Calculate a Simon two-stage design with a null response rate of 10% and a target response rate of 30%.",
+  "tool": "simon_two_stage",
+  "expect": {
+   "optimal": [
+    1,
+    10,
+    5,
+    29
+   ],
+   "minimax": [
+    1,
+    15,
+    5,
+    25
+   ]
+  }
+ },
+ {
+  "type": "calculation",
+  "doc_id": null,
+  "question": "Work out Simon two-stage sample sizes for p0 = 0.05 and p1 = 0.25, alpha 0.05, power 0.8.",
+  "tool": "simon_two_stage",
+  "expect": {
+   "optimal": [
+    0,
+    9,
+    2,
+    17
+   ],
+   "minimax": [
+    0,
+    12,
+    2,
+    16
+   ]
+  }
+ },
+ {
+  "type": "calculation",
+  "doc_id": null,
+  "question": "How many patients do I need for a single-arm survival trial if the historical median is 6 months, the target median is 9 months, accrual is 12 months and follow-up is 12 months?",
+  "tool": "single_arm_survival",
+  "expect": {
+   "n": null
+  }
+ }
+]

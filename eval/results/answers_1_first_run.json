@@ -1,0 +1,639 @@
+{
+ "summary": {
+  "answer matches expected": "20/24",
+  "cites a passage known to hold the answer": "15/24",
+  "wrongly refused": "3/24",
+  "correctly refused": "2/3",
+  "calculation exact": "3/3",
+  "claims kept / removed by checks": "31 / 6",
+  "median seconds (3 at once)": 9.79
+ },
+ "rows": [
+  {
+   "type": "answerable",
+   "doc_id": "NCT00923936",
+   "question": "What is the primary objective of the study?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 21.57,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "Estimate the overall response rate of liposomal doxorubicin combined with bevacizumab after six 3-week cycles in patients with advanced KS.",
+     "claim": "The primary objective of the study is to estimate the overall response rate of liposomal doxorubicin combined with bevacizumab after six 3-week cycles in patients with advanced KS."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": false
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT00923936",
+   "question": "What ECOG performance status is allowed for enrolment?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 21.09,
+   "claims": [
+    {
+     "source": 3,
+     "quote": "2.1.1.4 ECOG performance status ≤ 2.",
+     "claim": "The allowed ECOG performance status for enrolment is ≤ 2."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT00923936",
+   "question": "How many evaluable patients will be accrued in each cohort?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 21.48,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "Ten evaluable patients will be enrolled in each cohort (20 total). Patients are considered evaluable if they (1) have received at least 2 cycles of liposomal doxorubicin, OR (2) have come off the protocol for reasons of treatment toxicity.",
+     "claim": "Ten evaluable patients will be accrued in each cohort."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT00923936",
+   "question": "What platelet count is required for eligibility?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 7.77,
+   "claims": [
+    {
+     "source": 3,
+     "quote": "Platelets > 75,000/mm3",
+     "claim": "The required platelet count for eligibility is > 75,000/mm3."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT00967369",
+   "question": "What is the maximum number of patients that will be accrued?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 7.18,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "A maximum of 50 patients will be accrued.",
+     "claim": "The maximum number of patients that will be accrued is 50."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT00967369",
+   "question": "What performance status is required to enter the trial?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 7.62,
+   "claims": [
+    {
+     "source": 2,
+     "quote": "Eastern Cooperative Oncology Group (ECOG) performance status of less than or equal to 2 (see section 8.2).",
+     "claim": "The required performance status to enter the trial is Eastern Cooperative Oncology Group (ECOG) performance status of less than or equal to 2."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT01572480",
+   "question": "How many evaluable patients are planned?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 8.52,
+   "claims": [
+    {
+     "source": 5,
+     "quote": "A replicate cohort of 16 evaluable patients will then be enrolled in order to more precisely define the response rate to the CRd regimen in this population.",
+     "claim": "16 evaluable patients are planned for the replicate cohort."
+    },
+    {
+     "source": 5,
+     "quote": "Accrual will then be extended to a total of 50 evaluable patients in order to estimate the MRD(-) CR rate with reasonable precision.",
+     "claim": "50 evaluable patients are planned for the trial."
+    },
+    {
+     "source": 4,
+     "quote": "the accrual ceiling will be set at 63.",
+     "claim": "63 evaluable patients are planned for the trial."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT01572480",
+   "question": "What is the primary objective?",
+   "outcome": "refusal",
+   "tool": "search_protocols",
+   "seconds": 7.28,
+   "claims": [],
+   "dropped": [
+    {
+     "source": 2,
+     "quote": "1.1.1 Primary Objective: To assess the response rate of CRd in patients with high-risk SMM, focusing on the minimal residual disease (MRD) negative complete response rate.",
+     "claim": "The primary objective is to assess the response rate of CRd in patients with high-risk SMM, focusing on the minimal residual disease (MRD) negative complete response rate.",
+     "problem": "quote not found in the cited passage"
+    }
+   ],
+   "reason": "I couldn't back an answer with an exact quote, so I'm not giving one.",
+   "retrieved": true,
+   "correct": false,
+   "cites_evidence": false
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT01572480",
+   "question": "What creatinine level is required for eligibility?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 9.11,
+   "claims": [
+    {
+     "source": 4,
+     "quote": "Absence of renal failure: serum creatinine < 2.0 mg/dL",
+     "claim": "Patients must have serum creatinine < 2.0 mg/dL for eligibility."
+    },
+    {
+     "source": 1,
+     "quote": "Serum creatinine (in mg/dL)",
+     "claim": "Serum creatinine levels are measured in mg/dL for eligibility criteria."
+    },
+    {
+     "source": 2,
+     "quote": "Serum creatinine ≤1.5 X institutional ULN",
+     "claim": "Serum creatinine must be ≤1.5 times the institutional upper limit of normal for eligibility."
+    }
+   ],
+   "dropped": [
+    {
+     "source": 3,
+     "quote": "Serum creatinine ≤1.5 X institutional upper limit of normal",
+     "claim": "Patients must have serum creatinine ≤1.5 times the institutional upper limit of normal for eligibility.",
+     "problem": "quote not found in the cited passage"
+    }
+   ],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02155647",
+   "question": "What dose of avelumab is given, and how often?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 9.93,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "Subjects will receive an IV infusion of avelumab at a dose of 10 mg/kg (over the duration of 1 hour [-10 minutes / +20 minutes, that is, over 50 to 80 minutes]) once every 2 weeks.",
+     "claim": "Avelumab is given at a dose of 10 mg/kg, administered as an IV infusion over 50 to 80 minutes once every 2 weeks."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02155647",
+   "question": "What is the primary endpoint of Part A?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 11.07,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "For Part A, the primary endpoint is the confirmed BOR for each subject, per RECIST 1.1, as determined by the IERC (see Section 7.3).",
+     "claim": "The primary endpoint of Part A is the confirmed BOR for each subject, per RECIST 1.1, as determined by the IERC."
+    },
+    {
+     "source": 2,
+     "quote": "The primary endpoint for Part A of the trial is the confirmed BOR, per RECIST 1.1, as determined by an IERC and defined as the best response obtained among all tumor assessment visits after start of trial treatment until documented disease progression, excluding assessments after start of subsequent anticancer therapy...",
+     "claim": "The primary endpoint of Part A is the confirmed BOR, per RECIST 1.1, as determined by an IERC and defined as the best response obtained among all tumor assessment visits after start of trial treatment until documented disease progression, excluding assessments after start of subsequent anticancer therapy."
+    },
+    {
+     "source": 4,
+     "quote": "For Part A, the primary endpoint for the trial will be the confirmed BOR, as per RECIST 1.1, as determined by the IERC.",
+     "claim": "The primary endpoint of Part A is the confirmed BOR, as per RECIST 1.1, as determined by the IERC."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02155647",
+   "question": "How many subjects are planned for Part B?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 4.94,
+   "claims": [
+    {
+     "source": 2,
+     "quote": "In Part A, up to 84 subjects are planned to be enrolled and in Part B, up to 112 eligible subjects are planned to be enrolled.",
+     "claim": "112 subjects are planned for Part B."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02272790",
+   "question": "What is the primary endpoint?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 8.07,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "The primary endpoint of this study is ORR for the arms included in the efficacy assessment, defined as the proportion of patients achieving a complete or partial tumour response according to Response Evaluation Criteria in Solid Tumours (RECIST) v1.1 (Eisenhauer et al 2009).",
+     "claim": "The primary endpoint is the objective response rate (ORR) according to RECIST v1.1."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": false
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02272790",
+   "question": "Which ECOG performance status scores are eligible?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 9.43,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "Eastern Cooperative Oncology Group (ECOG) Performance Status (PS) score of 0-1.",
+     "claim": "ECOG performance status scores of 0-1 are eligible."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02272790",
+   "question": "How often are patients followed for survival status?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 15.16,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "Patients with documented disease progression will be followed every 3 months for survival status (e.g., date and cause of death) for up to 2 years, death, or until time of final data collection for the progression-free survival analysis, whichever comes first.",
+     "claim": "Patients with documented disease progression are followed every 3 months for survival status."
+    },
+    {
+     "source": 5,
+     "quote": "The patient will be followed every 6 weeks (±1 week) from first dose (every 9 weeks for patients on study >1 year) until progression, death or until the study is terminated by the sponsor.",
+     "claim": "Patients are followed every 6 weeks for survival status."
+    }
+   ],
+   "dropped": [
+    {
+     "source": 4,
+     "quote": "Patients who discontinue study treatment prior to the occurrence of disease progression will be followed every 8 weeks (±1 week) from first dose (every 12 weeks for patients on study >1 year), until progression, death, or until the study is terminated by the sponsor.",
+     "claim": "Patients who discontinue study treatment prior to disease progression are followed every 8 weeks for survival status.",
+     "problem": "quote not found in the cited passage"
+    }
+   ],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": false
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02411591",
+   "question": "What creatinine clearance is required for inclusion?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 12.34,
+   "claims": [
+    {
+     "source": 3,
+     "quote": "For serum creatinine concentration in mg/dL: (140 – agea) (wt)  0.85 (if female), or 1.0 (if male) 72 serum creatinine (mg/dL) CrCl = (mL/min) For serum creatinine concentration in mol/L: (140 – agea) (wt) 0.85 (if female), or 1.0 (if male) 0.81 serum creatinine (mol/L) CrCl = (mL/min) a age in years, weight (wt) in kilograms.",
+     "claim": "The creatinine clearance (CrCl) is calculated using the Cockcroft-Gault formula, which involves age, weight, and serum creatinine levels."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": false,
+   "cites_evidence": false
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02411591",
+   "question": "What is the primary objective of this study?",
+   "outcome": "refusal",
+   "tool": "search_protocols",
+   "seconds": 30.57,
+   "claims": [],
+   "dropped": [],
+   "reason": "The model's answer was cut off, so I discarded it.",
+   "retrieved": false,
+   "correct": false,
+   "cites_evidence": false
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02513472",
+   "question": "What doses of eribulin and pembrolizumab are used in Phase 2?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 13.55,
+   "claims": [
+    {
+     "source": 4,
+     "quote": "eribulin 1.4 mg/m2 IV administered on Day 1 and Day 8 of each 21-day cycle with pembrolizumab 200 mg IV administered on Day 1 of each 21-day cycle.",
+     "claim": "The Phase 2 part uses eribulin 1.4 mg/m2 IV on Days 1 and 8 of a 21-day cycle with pembrolizumab 200 mg IV on Day 1 of each 21-day cycle."
+    },
+    {
+     "source": 3,
+     "quote": "eribulin 1.4 mg/m2 IV administered on Day 1 and Day 8 of each 21-day cycle with pembrolizumab 200 mg IV administered on Day 1 of each 21-day cycle.",
+     "claim": "The RP2D for Phase 2 is eribulin 1.4 mg/m2 IV on Days 1 and 8 of a 21-day cycle with pembrolizumab 200 mg IV on Day 1 of each 21-day cycle."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02513472",
+   "question": "How long must serious events and events of clinical interest be followed?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 12.95,
+   "claims": [
+    {
+     "source": 4,
+     "quote": "As of Protocol Amendment 05, Follow-Up assessments in the Posttreatment Phase will not be performed after the subject completes the Off-Treatment visit assessments (or after the 90 day monitoring for subjects with SAEs and/or events of clinical interest).",
+     "claim": "Events of clinical interest and serious adverse events must be monitored for 90 days after the subject’s last dose or the start of new anticancer therapy."
+    }
+   ],
+   "dropped": [
+    {
+     "source": 2,
+     "quote": "All SAEs and must be followed for 90 days and events of clinical interest (ECIs) must be followed for 30 days (see Section 9.5.1.6.2) after the subject’s last dose of study drug or, if the subject initiates new anticancer therapy, for 30 days following the last dose, whichever is earlier.",
+     "claim": "Serious adverse events must be followed for 90 days, while events of clinical interest must be followed for 30 days after the subject’s last dose of study drug.",
+     "problem": "quote not found in the cited passage"
+    }
+   ],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": false
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02843074",
+   "question": "How is the primary endpoint IFR defined?",
+   "outcome": "refusal",
+   "tool": "search_protocols",
+   "seconds": 12.44,
+   "claims": [],
+   "dropped": [
+    {
+     "source": 2,
+     "quote": "The primary endpoint is: • IFR, defined as the percentage of patients successfully completing 4 cycles of induction treatment with ERd and able to start ASCT.",
+     "claim": "The primary endpoint IFR is defined as the percentage of patients successfully completing 4 cycles of induction treatment with ERd and able to start ASCT.",
+     "problem": "quote not found in the cited passage"
+    },
+    {
+     "source": 1,
+     "quote": "The primary efficacy endpoint is: • IFR defined as the percentage of patients successfully completing 4 cycles of induction treatment with ERd and able to start ASCT.",
+     "claim": "The primary efficacy endpoint IFR is defined as the percentage of patients successfully completing 4 cycles of induction treatment with ERd and able to start ASCT.",
+     "problem": "quote not found in the cited passage"
+    }
+   ],
+   "reason": "I couldn't back an answer with an exact quote, so I'm not giving one.",
+   "retrieved": true,
+   "correct": false,
+   "cites_evidence": false
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02843074",
+   "question": "What dose of elotuzumab is given in the first cycles?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 12.24,
+   "claims": [
+    {
+     "source": 4,
+     "quote": "Elotuzumab 10 mg/kg IV on Days 1, 8, 15, and 22.",
+     "claim": "The dose of elotuzumab in the first cycles is 10 mg/kg IV on Days 1, 8, 15, and 22."
+    },
+    {
+     "source": 3,
+     "quote": "Elotuzumab 10 mg/kg IV on Days 1 and 15 only.",
+     "claim": "In the first cycles, elotuzumab is given at a dose of 10 mg/kg IV on Days 1 and 15 only."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT02879617",
+   "question": "What median survival is the 90% confidence interval designed to exclude?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 9.45,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "would demonstrate a clinically meaningful improvement over the historical control median OS of 5 months with single agent therapy.",
+     "claim": "The 90% confidence interval is designed to exclude a median survival of 5 months."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT04374630",
+   "question": "What is the primary endpoint?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 12.6,
+   "claims": [
+    {
+     "source": 3,
+     "quote": "The primary efficacy endpoint of this study is PFS which is defined as the time from random assignment in a clinical trial to disease progression or death due to any reason based on RECIST 1.1.",
+     "claim": "The primary endpoint is PFS, defined as the time from random assignment to disease progression or death due to any reason based on RECIST 1.1."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": false
+  },
+  {
+   "type": "answerable",
+   "doc_id": "NCT04374630",
+   "question": "What platelet count is required at entry?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 11.05,
+   "claims": [
+    {
+     "source": 1,
+     "quote": "Platelets ≥ 100,000/µL.",
+     "claim": "The required platelet count at entry is ≥ 100,000/µL."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "retrieved": true,
+   "correct": true,
+   "cites_evidence": true
+  },
+  {
+   "type": "unanswerable",
+   "doc_id": "NCT00923936",
+   "question": "What dose of nivolumab is given in the maintenance phase?",
+   "outcome": "refusal",
+   "tool": "search_protocols",
+   "seconds": 9.65,
+   "claims": [],
+   "dropped": [],
+   "reason": "The protocols I searched don't answer this.",
+   "correct": true
+  },
+  {
+   "type": "unanswerable",
+   "doc_id": "NCT02155647",
+   "question": "What is the total budget for the trial in US dollars?",
+   "outcome": "refusal",
+   "tool": "search_protocols",
+   "seconds": 9.62,
+   "claims": [],
+   "dropped": [],
+   "reason": "The protocols I searched don't answer this.",
+   "correct": true
+  },
+  {
+   "type": "unanswerable",
+   "doc_id": "NCT02879617",
+   "question": "What was the final observed median overall survival in this trial?",
+   "outcome": "answer",
+   "tool": "search_protocols",
+   "seconds": 11.35,
+   "claims": [
+    {
+     "source": 3,
+     "quote": "A median OS of 9 months with durvalumab (approximately the level achieved by the platinum-based doublets in these trials) would demonstrate a clinically meaningful improvement over the historical control median OS of 5 months with single agent therapy.",
+     "claim": "The trial aimed to achieve a median overall survival (OS) of 9 months with durvalumab, which is considered a clinically meaningful improvement over the historical control of 5 months with single agent therapy."
+    }
+   ],
+   "dropped": [],
+   "reason": null,
+   "correct": false
+  },
+  {
+   "type": "calculation",
+   "doc_id": null,
+   "question": "Calculate a Simon two-stage design with a null response rate of 10% and a target response rate of 30%.",
+   "outcome": "calculation",
+   "tool": "simon_two_stage",
+   "seconds": 6.47,
+   "claims": [],
+   "dropped": [],
+   "reason": null,
+   "correct": true
+  },
+  {
+   "type": "calculation",
+   "doc_id": null,
+   "question": "Work out Simon two-stage sample sizes for p0 = 0.05 and p1 = 0.25, alpha 0.05, power 0.8.",
+   "outcome": "calculation",
+   "tool": "simon_two_stage",
+   "seconds": 2.19,
+   "claims": [],
+   "dropped": [],
+   "reason": null,
+   "correct": true
+  },
+  {
+   "type": "calculation",
+   "doc_id": null,
+   "question": "How many patients do I need for a single-arm survival trial if the historical median is 6 months, the target median is 9 months, accrual is 12 months and follow-up is 12 months?",
+   "outcome": "calculation",
+   "tool": "single_arm_survival",
+   "seconds": 1.06,
+   "claims": [],
+   "dropped": [],
+   "reason": null,
+   "correct": true
+  }
+ ]
+}

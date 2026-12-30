@@ -1,0 +1,107 @@
+# Protocol Analyst
+
+Ask questions about clinical trial protocols and get answers backed by exact quotes, on your own hardware. The model, database and API run on a network with no route to the internet.
+
+In this field a believable wrong answer is worse than a crash. So every claim must carry a quote that really exists in the document, numbers come from tested code instead of the language model, and the system refuses when it can't back an answer.
+
+## How it works
+
+1. **Route.** A local model (Qwen3-4B on vLLM) picks a tool: search the protocols, or run a sample-size calculation.
+2. **Search.** Postgres full-text search and pgvector each return 50 passages. Rank fusion merges them and a cross-encoder picks the best 6.
+3. **Draft.** The model writes claims, each with a passage number and an exact quote. The output is constrained to a JSON schema.
+4. **Check.** Code confirms the quote is in the passage and contains the claim's numbers. A second model call compares what the quote is about with what the claim says.
+5. **Answer or refuse.** Failed claims are removed and listed. If none survive, it refuses.
+
+Findings need a named person's approval. Questions, answers and decisions go into a hash-chained log, so later edits are detectable.
+
+The calculator covers Simon two-stage designs and single-arm survival trials. It rejects any input the user didn't type.
+
+## Results
+
+Hardware: laptop RTX 4070 (8 GB), 16 GB RAM. Full outputs, including every wrong answer, are in [`eval/results`](eval/results).
+
+### Questions the system had never seen
+
+20 questions written from the PDFs, frozen with a checksum, and run once. Nothing was changed afterwards.
+
+| Measure | Score |
+|---|---|
+| Expected answer found | 11/14 |
+| Refused when it should | 4/5 |
+| Calculation exact | 1/1 |
+
+One of the three misses is an error in my answer key: the system gave the main cohort's control rate (20%), while the key held a different cohort's (30%). The official score is left unchanged.
+
+### Development questions, before and after fixes
+
+The fixes were made while looking at these 30 questions, so the "after" column is optimistic.
+
+| Measure | Before | After |
+|---|---|---|
+| Expected answer found | 20/24 | 23/24 |
+| Fully right on manual reading (no wrong extra claim) | about 17/24 | 21/24 |
+| Refused when it should | 2/3 | 3/3 |
+| Calculations exact | 3/3 | 3/3 |
+| Median seconds, 3 questions at once | 9.8 | 11.0 |
+
+### Which search method works
+
+Right passage in the top 3 / top 6, out of 24 development questions, within one protocol:
+
+| Method | Top 3 | Top 6 |
+|---|---|---|
+| Keyword | 11 | 14 |
+| Vector | 14 | 17 |
+| Hybrid | 14 | 19 |
+| **Hybrid + reranking** | **22** | **24** |
+
+These use the corrected answer key. With the original key, searching all ten protocols at once went from 12 to 21 of 24 in the top 6, mainly by using a trial ID in the question as a filter.
+
+## What went wrong, and what I learned
+
+- **Real quotes, wrong claims.** The first version checked only that quotes existed. Three "correct" answers also carried a false claim, such as a scan schedule presented as survival follow-up.
+- **The first fix did nothing.** Asking the model "is this supported?" scored the same as accepting everything. Making it write down what the quote and question are each about, before a verdict, caught 4 of 7 known bad claims in a 31-claim test, without rejecting a good one.
+- **My answer key was wrong too.** One protocol says "the primary objective of this study is…" about a *different* study, and I used it as the answer. Original and corrected keys are both kept.
+- **Lost comparison signs.** 21 "≥" and "≤" signs were stored as unreadable symbols in the PDFs. They're now decoded.
+- **Memory.** Reranking 50 passages for three users at once froze Docker on a 16 GB machine. Small batches and container limits fixed it.
+
+## Known limits
+
+- The support check still misses wrong claims. On the unseen set it accepted a sentence about how a hazard ratio *would be* calculated as an answer about the final result. A person should read the highlighted quote.
+- 50 questions is a small test. One question moves a score by several points.
+- Only ten oncology protocols, in English. Complex tables are read as plain text and can lose their structure.
+- No user accounts: reviewer names are typed, not verified. Add authentication before any real use.
+- The audit log detects edits to existing entries, but not removal of the newest ones or a full rewrite by someone with database access.
+- Not for clinical decisions.
+
+## Run it
+
+Needs Docker with NVIDIA GPU support, 8 GB of GPU memory, 16 GB of RAM and about 45 GB of free disk space (the vLLM image alone takes about 35 GB).
+
+```
+python fetch.py
+docker compose up -d --build
+```
+
+Open http://localhost:8090. The first start takes several minutes while the protocols are indexed and the model loads.
+
+```
+docker compose exec api python -m pytest -q tests
+docker compose exec api python /eval/run_eval.py retrieval
+docker compose exec api python /eval/run_eval.py answers
+docker compose exec api python /eval/run_eval.py answers questions_new.json
+```
+
+### Check the isolation
+
+```
+docker compose exec api python -c "import socket; socket.create_connection(('1.1.1.1', 443), 3)"
+```
+
+This should fail. The same test failed from the model, API and database containers, and succeeded from an identical container on a normal network. The web container is the exception: it needs a normal network so your browser can reach it, and is published on localhost only.
+
+## Sources and licences
+
+Protocols are public documents from ClinicalTrials.gov, downloaded by `fetch.py` and not included here. Models: Qwen3-4B-AWQ and ms-marco-MiniLM-L6-v2 (Apache 2.0), bge-small-en-v1.5 (MIT). PyMuPDF is AGPL-licensed, which matters if you build a closed-source product on this.
+
+Built with AI coding assistance (Claude Code).
